@@ -270,8 +270,9 @@ PRODUCT_PACKAGES += \
 $(call inherit-product, hardware/oplus/overlay/generic/generic.mk)
 $(call inherit-product, hardware/oplus/overlay/qssi/qssi.mk)
 
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-custom
+# Use the cnb platform resources at system_server startup.
+DEVICE_PACKAGE_OVERLAYS += device/oneplus/sm8550-common/overlay-evolution
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/oneplus/sm8550-common/overlay-evolution
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
