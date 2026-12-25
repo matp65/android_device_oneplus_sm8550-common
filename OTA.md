@@ -1,6 +1,17 @@
 # Evolution X updates for OnePlus 12R and Ace 3
 
-Both products inherit `common.mk`. The [Updater resources](overlay-evolution/packages/apps/Updater/app/src/main/res/values/strings.xml) and the [Vanilla overlay](overlay-evolution/vendor/lineage/overlay/rro_packages/UpdaterVanillaOverlay/res/values/strings.xml) belong to this tree. Update both together because Vanilla can override the app. A nonempty `evolution.updater.uri` system property takes precedence over the feed URL.
+Both products inherit `common.mk`. The [Updater resources](overlay-evolution/packages/apps/Updater/app/src/main/res/values/strings.xml) and the [Vanilla overlay](overlay-evolution/vendor/lineage/overlay/rro_packages/UpdaterVanillaOverlay/res/values/strings.xml) belong to this tree. Update both together because Vanilla can override the app.
+
+## Custom OTA server
+
+Updater reads the `evolution.updater.uri` system property before `updater_server_url`. A nonempty value replaces the feed URL, must start with `https://`, and expands `{device}` to `ro.evolution.device` (`aston` or `astonc`). Set it in the device Makefile:
+
+```makefile
+PRODUCT_SYSTEM_PROPERTIES += \
+    evolution.updater.uri=https://example.com/evox-update/{device}.json
+```
+
+The property only overrides the update feed. The changelog URL is read from `menu_changelog_url` in both overlays and does not follow `evolution.updater.uri`; change that resource separately to move the whole OTA server.
 
 | Device | Feed | Changelog |
 | --- | --- | --- |
