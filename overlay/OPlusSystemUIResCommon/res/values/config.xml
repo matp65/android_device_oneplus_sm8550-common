@@ -8,6 +8,13 @@
      vibrator is capable of subtle vibrations -->
     <bool name="config_vibrateOnIconAnimation">true</bool>
 
-    <!-- Charging info current divider, if needed -->
+    <!-- The fuel gauge already reports current in mA. -->
     <integer name="config_currentInfoDivider" translatable="false">1</integer>
+
+    <!-- The thermal node reports millidegrees Celsius. -->
+    <string name="config_cpuTempSensor" translatable="false">/sys/class/thermal/thermal_zone0/temp</string>
+    <integer name="config_cpuTempDivider" translatable="false">1000</integer>
+
+    <!-- Requires the separate SystemUI series-cell patch. -->
+    <integer name="config_chargingCellCount" translatable="false">2</integer>
 </resources>
