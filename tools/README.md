@@ -19,9 +19,9 @@ lists candidate resources and cannot determine which overlays a running phone en
 A top-edge rectangle describes reserved space. Its center need not match the lens.
 SystemUI's front camera protection path, when enabled, applies during camera use.
 
-The EvoX trees use a circular path for the black mask and progress ring and a
-separate rectangle for app insets. Reset any manual ring offset to zero when
-checking the revised path.
+Both devices use the original circular mask with a center 79 px from the top
+and a radius of 35 px. The rectangle for app insets is separate. Check the
+SystemUI ring at zero manual offset before changing the device mask.
 
 ## Check double tap to wake
 
