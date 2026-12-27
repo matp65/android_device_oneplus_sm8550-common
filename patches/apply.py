@@ -46,9 +46,15 @@ def device_overlay():
     original = config.read_bytes()
     root = ET.fromstring(original)
     missing = []
+    cell_count = root.find("integer[@name='config_chargingCellCount']")
     for item in ET.parse(defaults).findall("integer"):
         name = item.attrib["name"]
         matches = root.findall(f"integer[@name='{name}']")
+        # Keep an older voltage correction when supplying defaults to a locked tree.
+        if name == "config_chargingCurrentMultiplier" and not matches and cell_count is not None:
+            voltage_multiplier = (cell_count.text or "").strip()
+            if voltage_multiplier.isdecimal() and int(voltage_multiplier) > 1:
+                continue
         if len(matches) > 1 or (matches and (matches[0].text or "").strip() != item.text):
             raise ValueError(f"Expected {name}={item.text} in {config}")
         if not matches:
