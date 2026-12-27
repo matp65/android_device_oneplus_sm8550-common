@@ -15,6 +15,6 @@
     <string name="config_cpuTempSensor" translatable="false">/sys/class/thermal/thermal_zone0/temp</string>
     <integer name="config_cpuTempDivider" translatable="false">1000</integer>
 
-    <!-- The gauge reports the voltage of one of the two cells in series. -->
-    <integer name="config_chargingCellCount" translatable="false">2</integer>
+    <!-- Scale the reported charging current for the two-cell pack. -->
+    <integer name="config_chargingCurrentMultiplier" translatable="false">2</integer>
 </resources>
