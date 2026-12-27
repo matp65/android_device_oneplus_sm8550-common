@@ -10,7 +10,6 @@ import xml.etree.ElementTree as ET
 
 PATCHES = Path(__file__).resolve().parent
 OVERLAY = Path("overlay/OPlusSystemUIResCommon/res/values/config.xml")
-SYSTEMUI = Path("frameworks/base/packages/SystemUI")
 
 
 def apply(stack, repo, name, present):
@@ -71,25 +70,8 @@ def device_overlay():
 
 
 @contextmanager
-def charging_current_divider():
-    base = Path("frameworks/base")
-    statusbar = SYSTEMUI / "src/com/android/systemui/statusbar"
-    popup = statusbar / "quickactions/charging/ui/viewmodel/ChargingPopupChipViewModel.kt"
-    keyguard = statusbar / "KeyguardIndicationController.java"
-    resources = SYSTEMUI / "res/values/evolution_config.xml"
-    with device_overlay(), ExitStack() as stack:
-        apply(stack, base, "charging-power-dual-cell.patch",
-              any("config_chargingCellCount" in path.read_text() for path in (resources, keyguard)))
-        source = popup.read_text() if popup.is_file() else ""
-        if "BATTERY_PROPERTY_CURRENT_NOW" in source:
-            apply(stack, base, "charging-popup-current-divider.patch", "config_currentInfoDivider" in source)
-            apply(stack, base, "charging-popup-dual-cell.patch", "config_chargingCellCount" in source)
-        yield
-
-
-@contextmanager
 def stage():
-    with surfaceflinger_adfr(), charging_current_divider():
+    with surfaceflinger_adfr(), device_overlay():
         yield
 
 
@@ -98,7 +80,7 @@ def build():
     top = Path(sys.argv[1]).resolve()
     os.chdir(top)
     # Serialize edits even when two shells use different output directories.
-    fd = os.open("frameworks/base", os.O_RDONLY | os.O_DIRECTORY)
+    fd = os.open("frameworks/native", os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with stage(), subprocess.Popen([top / "build/soong/bin/m", *sys.argv[2:]], cwd=cwd) as proc:
