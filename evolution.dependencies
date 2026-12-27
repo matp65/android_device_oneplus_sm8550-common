@@ -2,25 +2,25 @@
   {
     "repository": "OnePlus12R-development/android_kernel_oneplus_sm8550",
     "target_path": "kernel/oneplus/sm8550",
-    "branch": "seventeen",
+    "branch": "seventeen-qpr2",
     "remote": "github-non-los"
   },
   {
     "repository": "OnePlus12R-development/android_kernel_oneplus_sm8550-devicetrees",
     "target_path": "kernel/oneplus/sm8550-devicetrees",
-    "branch": "seventeen",
+    "branch": "seventeen-qpr2",
     "remote": "github-non-los"
   },
   {
     "repository": "OnePlus12R-development/android_kernel_oneplus_sm8550-modules",
     "target_path": "kernel/oneplus/sm8550-modules",
-    "branch": "seventeen",
+    "branch": "seventeen-qpr2",
     "remote": "github-non-los"
   },
   {
     "repository": "PixelOS-AOSP/android_hardware_oplus",
     "target_path": "hardware/oplus",
-    "branch": "seventeen",
+    "branch": "seventeen-qpr2",
     "remote": "github-non-los"
   },
   {
@@ -32,7 +32,7 @@
   {
     "repository": "pixelos-aosp/android_hardware_dolby",
     "target_path": "hardware/dolby",
-    "branch": "seventeen-hidl",
+    "branch": "seventeen-qpr2-hidl",
     "remote": "gitlab"
   },
   {
