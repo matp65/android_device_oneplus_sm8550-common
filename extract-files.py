@@ -67,6 +67,18 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
+def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_system' if partition == 'system_ext' else None
+
+
+def lib_fixup_compat_suffix(lib: str, *args, **kwargs):
+    return f'{lib}_compat'
+
+
+def lib_fixup_platform_protobuf(lib: str, *args, **kwargs):
+    return lib.split('-6.33.5')[0]
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -87,6 +99,12 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.imsrtpservice@3.1',
     ): lib_fixup_vendor_suffix,
+    'libaudiofoundation': lib_fixup_system_suffix,
+    (
+        'libprotobuf-cpp-full-6.33.5-absl20260526',
+        'libprotobuf-cpp-lite-6.33.5-absl20260526',
+    ): lib_fixup_platform_protobuf,
+    'vendor.oplus.hardware.subsys_radio-V2-ndk': lib_fixup_compat_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
@@ -102,7 +120,7 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('_ZN7android4base4TrimERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE'),
     'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service_uff': blob_fixup()
         .add_needed('libshims_aidl_fingerprint_v2.oplus.so'),
-    'odm/bin/hw/vendor.oplus.hardware.charger-V11-service': blob_fixup()
+    'odm/bin/hw/vendor.oplus.hardware.charger-V12-service': blob_fixup()
         .add_needed('libbase_shim.so'),
     'odm/etc/init/init.network.rc': blob_fixup()
         .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
@@ -125,17 +143,18 @@ blob_fixups: blob_fixups_user_type = {
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/bin/horae': blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-21.7.so'),
-    'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
-        .add_line_if_missing('lseek: 1'),
+        .replace_needed('libprotobuf-cpp-lite-6.33.5.so', 'libprotobuf-cpp-lite-6.33.5-absl20260526.so'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
+        .replace_needed('libprotobuf-cpp-full-6.33.5.so', 'libprotobuf-cpp-full-6.33.5-absl20260526.so'),
     'vendor/bin/hw/android.hardware.contexthub-service.qmi': blob_fixup()
         .replace_needed('libbase.so', 'libbase-v33.so'),
     ('vendor/bin/hw/android.hardware.security.keymint-service-qti', 'vendor/lib64/libqtikeymint.so'): blob_fixup()
         .add_needed('android.hardware.security.rkp-V3-ndk.so'),
+    'vendor/etc/init/android.hardware.bluetooth@1.1-service-qti.rc': blob_fixup()
+        .regex_replace(r'\n\s*#ifdef OPLUS_FEATURE_BTAUDIO_LHDC\n(.*\n)*?\s*#endif.*', '')
+        .regex_replace('capabilities BLOCK_SUSPEND NET_ADMIN', 'capabilities BLOCK_SUSPEND NET_ADMIN SYS_NICE'),
     'vendor/etc/media_codecs_kalama.xml': blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video).*\n', '')
         .regex_replace('media_codecs_vendor_audio', 'media_codecs_dolby_vision')
@@ -143,6 +162,13 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('</MediaCodecs>'),
     'vendor/etc/seccomp_policy/qwesd@2.0.policy': blob_fixup()
         .add_line_if_missing('pipe2: 1'),
+    'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
+        .regex_replace(r'\s*<instance>software</instance>', ''),
+    (
+        'vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so',
+        'vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-qti.so',
+    ): blob_fixup()
+        .replace_needed('libchrome.so', 'libchrome-v37.so'),
     'vendor/lib64/libcamera2ndk_vendor.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
