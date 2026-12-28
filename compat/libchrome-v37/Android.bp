@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+// Android 17 r1 ABI required by the QTI Bluetooth 1.0/1.1 vendor HALs.
+// See README.md for the binary's provenance.
+package {
+    default_applicable_licenses: ["oneplus_sm8550_libchrome_v37_license"],
+}
+
+license {
+    name: "oneplus_sm8550_libchrome_v37_license",
+    license_kinds: ["SPDX-license-identifier-BSD-3-Clause"],
+    license_text: ["NOTICE"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libchrome-v37",
+    vendor: true,
+    compile_multilib: "64",
+    target: {
+        android_arm64: {
+            srcs: ["libchrome-v37.so"],
+        },
+    },
+    strip: { none: true },
+    shared_libs: ["libbase", "libcutils", "liblog", "libc++", "libc", "libm", "libdl"],
+}
