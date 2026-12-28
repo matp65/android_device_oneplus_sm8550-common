@@ -1,0 +1,15 @@
+<!--
+     Copyright (C) 2018-2019 The Linux Foundation
+     SPDX-License-Identifier: BSD-3-Clause
+-->
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.radio.data</name>
+        <version>1</version>
+        <interface>
+            <name>IRadioData</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+        </interface>
+    </hal>
+</manifest>

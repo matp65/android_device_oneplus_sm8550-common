@@ -435,6 +435,14 @@ DEVICE_MANIFEST_FILE := \
 ODM_MANIFEST_FILES := \
     $(LOCAL_PATH)/vintf/network_manifest_odm.xml
 
+# The original QPR2 vendor ships radio.data and uses subsys_radio V9.
+ifneq ($(wildcard vendor/oneplus/sm8550-common/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.data.xml),)
+ODM_MANIFEST_FILES += $(LOCAL_PATH)/vintf/subsys_radio_v9.xml
+else
+DEVICE_MANIFEST_FILE += $(LOCAL_PATH)/vintf/radio_data.xml
+ODM_MANIFEST_FILES += $(LOCAL_PATH)/vintf/subsys_radio_v2.xml
+endif
+
 # WiFi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \

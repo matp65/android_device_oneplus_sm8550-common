@@ -180,7 +180,12 @@ ENABLE_VENDOR_RIL_SERVICE := true
 
 # Security
 BOOT_SECURITY_PATCH := 2026-11-01
+# Keep the earlier vendor level while using the V11 charger blobs.
+ifneq ($(wildcard vendor/oneplus/sm8550-common/proprietary/odm/bin/hw/vendor.oplus.hardware.charger-V11-service),)
+VENDOR_SECURITY_PATCH := 2026-09-01
+else
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
+endif
 
 # SEPolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk

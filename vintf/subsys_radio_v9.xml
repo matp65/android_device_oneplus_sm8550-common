@@ -1,0 +1,15 @@
+<!--
+     Copyright (C) 2018-2019 The Linux Foundation
+     SPDX-License-Identifier: BSD-3-Clause
+-->
+<manifest version="2.0" type="device">
+    <hal format="aidl">
+        <name>vendor.oplus.hardware.subsys_interface.subsys_radio</name>
+        <version>9</version>
+        <interface>
+            <name>ISubsysRadio</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+        </interface>
+    </hal>
+</manifest>
