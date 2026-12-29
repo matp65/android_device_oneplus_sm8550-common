@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- The feed is configured per device with evolution.updater.uri. -->
-    <string name="menu_changelog_url" translatable="false">https://api.nyanyanya.org/evox-update/changelogs/<xliff:g id="device_name">%1$s</xliff:g>.txt</string>
-</resources>

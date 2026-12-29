@@ -136,8 +136,7 @@ sample_te() {
 check_ltpo() {
     local key before after screen_on='mScreenState=ON([[:space:]]|$)'
     query pm path org.lineageos.settings
-    query getprop ro.surface_flinger.refresh_rate_overlay_node
-    query 'logcat -b main -b system -d -s RefreshRateOverlayNode:I LtpoHelper:V | tail -15'
+    query 'logcat -b main -b system -d -s LtpoHelper:V DisplayModeDirector:I | tail -15'
     for key in min_refresh_rate peak_refresh_rate extreme_refresh_rate \
                status_bar_dynamic_island_charging network_traffic_enabled network_traffic_refresh_interval; do
         query settings --user current get system "$key"
@@ -171,8 +170,10 @@ check_pwm() {
     # The LiveDisplay dump can log a shell permission error for color calibration.
     query 'logcat -b main -b system -d -s AntiFlickerService:V LiveDisplayService:V | tail -30'
     query 'dumpsys lineagelivedisplay | grep -E "mReady=|mUseAntiFlicker=|Failed to dump"'
-    # Evolution X stores this preference in LineageSettings. PixelOS uses Settings.System.
-    if adb shell pm path org.lineageos.lineagesettings | grep -q '^package:'; then
+    # AviumUI 17.2 stores display preferences privately in system_server.
+    if adb shell pm path org.avium.loshalshim.settings | grep -q '^package:'; then
+        query cmd package resolve-activity --brief --user current -n org.avium.loshalshim.settings/.LiveDisplayActivity
+    elif adb shell pm path org.lineageos.lineagesettings | grep -q '^package:'; then
         query cmd overlay lookup lineageos.platform lineageos.platform:bool/config_enableLiveDisplay
         query cmd package resolve-activity --brief --user current -a org.lineageos.lineageparts.LIVEDISPLAY_SETTINGS
         query 'content query --user "$(am get-current-user)" --uri content://lineagesettings/system/display_anti_flicker'
@@ -208,14 +209,14 @@ query pm path org.lineageos.settings.device.overlay
 query cmd overlay lookup org.lineageos.settings.device org.lineageos.settings.device:bool/alert_slider_dialog_left
 query cmd overlay lookup org.lineageos.settings.device org.lineageos.settings.device:fraction/alert_slider_dialog_y
 query pm path org.lineageos.settings
-query cmd overlay lookup lineageos.platform lineageos.platform:array/config_deviceKeyHandlerLibs
-query cmd overlay lookup lineageos.platform lineageos.platform:array/config_deviceKeyHandlerClasses
+query pm path org.avium.loshalshim.settings
+query 'dumpsys -l | grep -iE "lineage|avium"'
 driver_query 'cat /proc/modules | grep -Ei "oplus_bsp_tri_key|oplus_ak09970"'
 driver_query 'cat /proc/bus/input/devices | grep -iE "hall_tri|tri-state"'
 query getprop init.svc.vendor.tri-state-key-calibrate
 driver_query cat /proc/touchpanel/double_tap_enable
 driver_query cat /proc/touchpanel/double_tap_enable_indep
-query 'logcat -b system -d -t 3000 | grep -iE "device key handler|tristatekey|KeyHandler.apk|LtpoHelper" | tail -40'
+query 'logcat -b system -d -t 3000 | grep -iE "LosHalShim|OPlus alert slider|tristatekey|KeyHandler.apk|LtpoHelper" | tail -40'
 driver_query cat /sys/kernel/oplus_display/ltpo_enable
 sample_te
 if [[ $mode == --slider ]]; then

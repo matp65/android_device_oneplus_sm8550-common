@@ -7,14 +7,4 @@
     <!-- Should we vibrate on an icon animation of the shelf. This should only be active if the
      vibrator is capable of subtle vibrations -->
     <bool name="config_vibrateOnIconAnimation">true</bool>
-
-    <!-- The fuel gauge already reports current in mA. -->
-    <integer name="config_currentInfoDivider" translatable="false">1</integer>
-
-    <!-- The thermal node reports millidegrees Celsius. -->
-    <string name="config_cpuTempSensor" translatable="false">/sys/class/thermal/thermal_zone0/temp</string>
-    <integer name="config_cpuTempDivider" translatable="false">1000</integer>
-
-    <!-- Scale the reported charging current for the two-cell pack. -->
-    <integer name="config_chargingCurrentMultiplier" translatable="false">2</integer>
 </resources>
