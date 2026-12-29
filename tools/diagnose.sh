@@ -171,7 +171,7 @@ check_pwm() {
     # The LiveDisplay dump can log a shell permission error for color calibration.
     query 'logcat -b main -b system -d -s AntiFlickerService:V LiveDisplayService:V | tail -30'
     query 'dumpsys lineagelivedisplay | grep -E "mReady=|mUseAntiFlicker=|Failed to dump"'
-    # Evolution X stores this preference in LineageSettings. PixelOS uses Settings.System.
+    # Check for LineageSettings before falling back to Settings.System.
     if adb shell pm path org.lineageos.lineagesettings | grep -q '^package:'; then
         query cmd overlay lookup lineageos.platform lineageos.platform:bool/config_enableLiveDisplay
         query cmd package resolve-activity --brief --user current -a org.lineageos.lineageparts.LIVEDISPLAY_SETTINGS
