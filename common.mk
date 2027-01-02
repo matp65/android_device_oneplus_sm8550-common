@@ -276,7 +276,6 @@ PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/oneplus/sm8550-common/overlay-sy
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
-    CarrierConfigResCommon \
     FrameworksResTarget \
     NcmTetheringOverlay \
     OPlusFrameworksResCommon \
